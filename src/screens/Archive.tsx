@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Pad, Icon, Counter } from '../hw';
+import { Pad, Icon, Counter, PRIORITY_LOOK } from '../hw';
 import { useSettings } from '../core/settings';
 import { useIdeas } from '../core/ideas';
 import { useToast } from '../core/toast';
@@ -63,7 +63,10 @@ export function Archive({ list = listArchive, load = loadIdea }: { list?: typeof
               <div key={e.folder} className={`arc ${isOpen ? 'open' : ''}`}>
                 <button type="button" className="arc-head" aria-expanded={isOpen} onClick={() => toggle(e)}>
                   <span className="arc-t"><b>{e.title || 'Untitled idea'}</b><small>{new Date(e.sentAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</small></span>
-                  <Counter value={e.minutes} small />
+                  <span className="arc-p">
+                    <span className="sticker" data-p={e.priority ?? 'secondary'} style={{ ['--c' as string]: PRIORITY_LOOK[e.priority ?? 'secondary'].color }} aria-label={PRIORITY_LOOK[e.priority ?? 'secondary'].name}><Icon name={PRIORITY_LOOK[e.priority ?? 'secondary'].icon} /></span>
+                    <Counter value={e.minutes} small />
+                  </span>
                   <span className="arc-chev" aria-hidden="true">{isOpen ? '▾' : '▸'}</span>
                 </button>
                 {isOpen && (

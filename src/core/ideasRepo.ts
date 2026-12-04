@@ -1,6 +1,6 @@
 import { ideaMarkdown, transcriptMarkdown, parseIdeaMarkdown, updateIndex, imagePath, type IndexEntry } from './format';
 import { folderFor, uniqueFolder } from './slug';
-import { blankIdea, minutesOf, type Idea } from './idea';
+import { blankIdea, minutesOf, priorityOf, PRIORITIES, type Idea, type Priority } from './idea';
 
 const BRANCH = 'main';
 
@@ -71,7 +71,7 @@ export async function sendIdea(idea: Idea, repo: string, token: string, fetchImp
     entries.push({ path: `${dir}/${imagePath(i)}`, sha: await blob(dataPayload(idea.photos[i].marked), 'base64') });
     entries.push({ path: `${dir}/${imagePath(i, true)}`, sha: await blob(dataPayload(idea.photos[i].orig), 'base64') });
   }
-  const next = updateIndex(index, { folder, title: idea.title || 'Untitled idea', pitch: idea.pitch, minutes: minutesOf(idea), sentAt: Date.now() });
+  const next = updateIndex(index, { folder, title: idea.title || 'Untitled idea', pitch: idea.pitch, minutes: minutesOf(idea), sentAt: Date.now(), priority: priorityOf(idea) });
   entries.push({ path: 'ideas/index.json', sha: await blob(JSON.stringify(next, null, 2) + '\n', 'utf-8') });
   const tree = await gh<{ sha: string }>('/git/trees', 'POST', { base_tree: base!.tree.sha, tree: entries.map((e) => ({ ...e, mode: '100644', type: 'blob' })) });
   const commit = await gh<{ sha: string }>('/git/commits', 'POST', { message: `Idea: ${idea.title || 'Untitled idea'}`, tree: tree!.sha, parents: [parent] });
@@ -104,6 +104,7 @@ export async function rehash(entry: IndexEntry, repo: string, token: string, fet
     ...blankIdea(`i${Date.now().toString(36)}`, Number.isFinite(created) ? created : Date.now()),
     title: String(meta.title ?? entry.title), pitch: String(meta.pitch ?? entry.pitch), sections, transcript,
     talkMs: (typeof meta.minutes === 'number' ? meta.minutes : entry.minutes) * 60000,
+    priority: PRIORITIES.includes(meta.priority as Priority) ? (meta.priority as Priority) : entry.priority ?? 'secondary',
     photos, folder: entry.folder, tidy: 'ok', updatedAt: Date.now(),
   };
 }

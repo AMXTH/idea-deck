@@ -1,8 +1,12 @@
 export type Sections = { summary: string; what: string[]; who: string[]; features: string[]; look: string[]; questions: string[] };
+export type Priority = 'immediate' | 'secondary' | 'distant';
+/** Knob order, left to right: far off → stewing → right now. */
+export const PRIORITIES: Priority[] = ['distant', 'secondary', 'immediate'];
+export const priorityOf = (i: { priority?: Priority }): Priority => i.priority ?? 'secondary';
 export type Photo = { id: string; marked: string; orig: string };
 export type Idea = {
   id: string; title: string; pitch: string; sections: Sections; transcript: string; talkMs: number; photos: Photo[];
-  createdAt: number; updatedAt: number; tidy: 'none' | 'pending' | 'ok' | 'failed';
+  priority: Priority; createdAt: number; updatedAt: number; tidy: 'none' | 'pending' | 'ok' | 'failed';
   send?: { state: 'sending' | 'failed'; error?: string };
   folder?: string; sentAt?: number; status: 'open' | 'sent';
 };
@@ -19,7 +23,7 @@ export const LIST_SECTIONS: { key: Exclude<keyof Sections, 'summary'>; label: st
 ];
 
 export function blankIdea(id: string, now = Date.now()): Idea {
-  return { id, title: '', pitch: '', sections: emptySections(), transcript: '', talkMs: 0, photos: [], createdAt: now, updatedAt: now, tidy: 'none', status: 'open' };
+  return { id, title: '', pitch: '', sections: emptySections(), transcript: '', talkMs: 0, photos: [], priority: 'secondary', createdAt: now, updatedAt: now, tidy: 'none', status: 'open' };
 }
 
 export const minutesOf = (i: Pick<Idea, 'talkMs'>) => Math.floor(i.talkMs / 60000);

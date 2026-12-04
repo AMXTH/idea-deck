@@ -1,6 +1,6 @@
-import { LIST_SECTIONS, emptySections, minutesOf, type Idea, type Sections } from './idea';
+import { LIST_SECTIONS, emptySections, minutesOf, priorityOf, type Idea, type Priority, type Sections } from './idea';
 
-export type IndexEntry = { folder: string; title: string; pitch: string; minutes: number; sentAt: number };
+export type IndexEntry = { folder: string; title: string; pitch: string; minutes: number; sentAt: number; priority?: Priority };
 type Meta = Record<string, string | number | string[]>;
 
 const iso = (t: number) => new Date(t).toISOString().slice(0, 16);
@@ -13,6 +13,7 @@ export function ideaMarkdown(idea: Idea, minutes = minutesOf(idea)): string {
     `title: ${JSON.stringify(idea.title || 'Untitled idea')}`,
     `pitch: ${JSON.stringify(idea.pitch)}`,
     'status: new',
+    `priority: ${priorityOf(idea)}`,
     `created: ${iso(idea.createdAt)}`,
     `minutes: ${minutes}`,
     `images: [${idea.photos.map((_, i) => imagePath(i)).join(', ')}]`,

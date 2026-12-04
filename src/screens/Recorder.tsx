@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pad, Icon, RecKey, Counter, SegMeter, Slide, HoldButton, Wear } from '../hw';
+import { Pad, Icon, RecKey, Counter, SegMeter, Slide, HoldButton, Wear, PriorityKnob } from '../hw';
 import { SummarySheet } from './SummarySheet';
 import { PhotoTray } from './PhotoTray';
 import { Markup } from './Markup';
@@ -7,7 +7,7 @@ import { openIdeas, useIdeas } from '../core/ideas';
 import { useSettings } from '../core/settings';
 import { useToast } from '../core/toast';
 import { go } from '../core/route';
-import { minutesOf, type Idea, type Photo } from '../core/idea';
+import { minutesOf, priorityOf, type Photo } from '../core/idea';
 import { startRecognizer } from '../core/speech';
 import { startLevel } from '../core/level';
 import { createTalkClock, createPauseGate } from '../core/talkClock';
@@ -165,7 +165,7 @@ export function Recorder({ id }: { id?: string }) {
             </div>
           : <div className="spk body-taupe"><div className="grille">{interim && <span className="interim">{interim}</span>}</div></div>}
         <div className="panel body-taupe">
-          <span className="vents" />
+          <PriorityKnob value={idea ? priorityOf(idea) : 'secondary'} onChange={(p) => store().update(ensure(), { priority: p })} />
           <SegMeter level={level} />
           <span className="ctl"><Counter value={minutesOf(idea ?? { talkMs: 0 })} label={`${minutesOf(idea ?? { talkMs: 0 })} minutes talked`} /><span className="cap dark">min</span></span>
         </div>

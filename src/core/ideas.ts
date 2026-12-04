@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { idbGet, idbSet } from './idb';
-import { blankIdea, type Idea } from './idea';
+import { blankIdea, priorityOf, type Idea } from './idea';
 
 const KEY = 'ideas.v1';
 const newId = () => `i${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
@@ -42,4 +42,6 @@ useIdeas.subscribe((s) => {
   timer = setTimeout(() => { void idbSet(KEY, s.ideas); }, 250);
 });
 
-export const openIdeas = (ideas: Idea[]) => ideas.filter((i) => i.status === 'open').sort((a, b) => b.updatedAt - a.updatedAt);
+const RANK = { immediate: 0, secondary: 1, distant: 2 } as const;
+/** Open ideas, most pressing first: immediate, then secondary, then distant; newest first within each. */
+export const openIdeas = (ideas: Idea[]) => ideas.filter((i) => i.status === 'open').sort((a, b) => RANK[priorityOf(a)] - RANK[priorityOf(b)] || b.updatedAt - a.updatedAt);

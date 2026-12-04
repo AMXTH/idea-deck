@@ -6,3 +6,4 @@ export { SegMeter } from './SegMeter';
 export { Slide } from './Slide';
 export { HoldButton } from './HoldButton';
 export { Wear, wearSvg } from './Wear';
+export { PriorityKnob, PRIORITY_LOOK } from './PriorityKnob';

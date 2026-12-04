@@ -1,7 +1,7 @@
 export type IconName =
   | 'play' | 'stop' | 'pause' | 'replay' | 'pen' | 'dial' | 'pencil' | 'check' | 'x' | 'map' | 'gear' | 'grid'
   | 'back' | 'next' | 'up' | 'down' | 'level' | 'keys' | 'loop' | 'metro' | 'wave' | 'send' | 'copy' | 'trash'
-  | 'sun' | 'moon' | 'ear' | 'plus' | 'minus' | 'lock' | 'home' | 'tape' | 'star' | 'bug' | 'bulb' | 'question' | 'nail' | 'flag' | 'list' | 'eye' | 'image' | 'box' | 'undo' | 'marker' | 'flip' | 'camera' | 'help' | 'book' | 'snap' | 'sound' | 'mute' | 'save' | 'circleplus' | 'pixels' | 'download';
+  | 'sun' | 'moon' | 'ear' | 'plus' | 'minus' | 'lock' | 'home' | 'tape' | 'star' | 'bug' | 'bulb' | 'question' | 'nail' | 'flag' | 'list' | 'eye' | 'image' | 'box' | 'undo' | 'marker' | 'flip' | 'camera' | 'help' | 'book' | 'snap' | 'sound' | 'mute' | 'save' | 'circleplus' | 'pixels' | 'download' | 'flame' | 'pot' | 'scope';
 
 const P: Record<IconName, JSX.Element> = {
   play: <path d="M8 5l11 7-11 7z" fill="currentColor" stroke="none" />,
@@ -29,6 +29,9 @@ const P: Record<IconName, JSX.Element> = {
   copy: <path d="M8 8h11v12H8zM5 16V4h11" />,
   trash: <path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13" />,
   sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" /></>,
+  flame: <path d="M12 3c.8 3 5 5.2 5 10.2a5 5 0 0 1-10 0c0-2.6 1.4-4.2 2.6-5.2.2 1.6.9 2.7 2 3.2.6-3-.6-5.6.4-8.2z" />,
+  pot: <><path d="M4 11h16v2.5A5.5 5.5 0 0 1 14.5 19h-5A5.5 5.5 0 0 1 4 13.5z" /><path d="M2 11h2M20 11h2M9 3.5c-1 1 1 2 0 3.5M12 3c-1 1 1 2 0 3.5M15 3.5c-1 1 1 2 0 3.5" /></>,
+  scope: <><path d="M3 13.5l11-5.5 2 4-11 5.5z" /><path d="M14 8l3.5-1.8 2 4L16 12" /><path d="M10.5 15.5L7.5 21M10.5 15.5l3 5.5" /></>,
   moon: <path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z" />,
   ear: <path d="M7 9a5 5 0 0 1 10 0c0 3-3 4-3 7a3 3 0 0 1-6 0M10 9a2 2 0 0 1 4 0" />,
   plus: <path d="M12 5v14M5 12h14" />,
