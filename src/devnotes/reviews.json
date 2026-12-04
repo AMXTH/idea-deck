@@ -1,0 +1,7 @@
+[
+  { "issue": 0, "round": 1, "title": "Recorder: latching REC key, meter, minute counter", "summary": "Press REC: it latches down and the meter and counter run while you talk. Press again to stop and tidy.", "route": "#rec" },
+  { "issue": 0, "round": 2, "title": "Auto-pause after 10 s of silence", "summary": "Stay quiet for 10 s while recording: PAUSED lights amber. Speak again and it resumes. Try it with a fan or TV on.", "route": "#rec" },
+  { "issue": 0, "round": 3, "title": "Deck of tapes", "summary": "Open ideas as cassettes, newest in front. Scroll to feel the tilt; tap a tape to continue; long-press to delete.", "route": "#deck" },
+  { "issue": 0, "round": 4, "title": "Archive (collapsible) and re-hash", "summary": "Settings → Open archive. Rows fold open one at a time; Re-hash brings an idea back to the recorder.", "route": "#archive" },
+  { "issue": 0, "round": 5, "title": "Milky white table", "summary": "Settings → Table → Milky white.", "route": "#settings" }
+]

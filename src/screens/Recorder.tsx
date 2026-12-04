@@ -23,7 +23,6 @@ type Live = { stopRec(): void; stopLevel(): void; clock: ReturnType<typeof creat
 export function Recorder({ id }: { id?: string }) {
   const ideas = useIdeas((s) => s.ideas);
   const store = useIdeas.getState;
-  const settings = useSettings();
   const toast = useToast((s) => s.show);
   const idea = id ? ideas.find((i) => i.id === id) : undefined;
   const openCount = openIdeas(ideas).length;
@@ -50,9 +49,10 @@ export function Recorder({ id }: { id?: string }) {
   const tidy = async (iid: string) => {
     const cur = store().ideas.find((i) => i.id === iid);
     if (!cur || !cur.transcript.trim()) return;
-    if (!settings.claudeKey) { toast({ msg: 'Add a Claude key in Settings to tidy ideas', tone: 'bad' }); return; }
+    const key = useSettings.getState().claudeKey;
+    if (!key) { toast({ msg: 'Add a Claude key in Settings to tidy ideas', tone: 'bad' }); return; }
     store().update(iid, { tidy: 'pending' });
-    const patch = await tidyIdea(cur, settings.claudeKey);
+    const patch = await tidyIdea(cur, key);
     store().update(iid, patch);
   };
 

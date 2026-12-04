@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
 import { Deck } from './screens/Deck';
 import { Recorder } from './screens/Recorder';
+import { Settings } from './screens/Settings';
+import { Archive } from './screens/Archive';
+import { NotesTab } from './devnotes/NotesTab';
 import { openIdeas, useIdeas } from './core/ideas';
 import { useToast } from './core/toast';
 import { go, useRoute } from './core/route';
@@ -34,7 +37,9 @@ export function App() {
     <>
       {auto === 'deck' && <Deck />}
       {auto === 'rec' && <Recorder id={route.name === 'rec' ? route.id : undefined} />}
-      {(auto === 'settings' || auto === 'archive') && <div className="screen"><p>Coming in the next task.</p></div>}
+      {auto === 'settings' && <Settings />}
+      {auto === 'archive' && <Archive />}
+      <NotesTab />
       <Toaster />
     </>
   );
