@@ -23,11 +23,23 @@ describe('archive', () => {
 
   it('opens one row at a time and loads its summary', async () => {
     const { findByRole, findByText, getByRole, queryByText } = render(<Archive list={list} load={load} />);
-    fireEvent.click(await findByRole('button', { name: /Thirsty Plant/ }));
+    fireEvent.click(await findByRole('button', { name: /^Thirsty Plant/ }));
     expect(await findByText('Summary of 2026-12-01-thirsty-plant')).toBeTruthy();
-    fireEvent.click(getByRole('button', { name: /Nap Timer/ }));
+    fireEvent.click(getByRole('button', { name: /^Nap Timer/ }));
     expect(await findByText('Summary of 2026-12-02-nap-timer')).toBeTruthy();
     expect(queryByText('Summary of 2026-12-01-thirsty-plant')).toBeNull();
-    expect(getByRole('button', { name: /Thirsty Plant/ }).getAttribute('aria-expanded')).toBe('false');
+    expect(getByRole('button', { name: /^Thirsty Plant/ }).getAttribute('aria-expanded')).toBe('false');
+  });
+});
+
+describe('archive priority', () => {
+  it('tapping a row\'s sticker clicks its priority round and saves it', async () => {
+    const saved: [string, string][] = [];
+    const setP = async (folder: string, p: string) => { saved.push([folder, p]); };
+    const { findByRole } = render(<Archive list={list} load={load} setP={setP as any} />);
+    const sticker = await findByRole('button', { name: /priority of thirsty plant/i });
+    fireEvent.click(sticker);
+    expect(saved).toEqual([['2026-12-01-thirsty-plant', 'immediate']]);
+    expect((await findByRole('button', { name: /priority of thirsty plant: immediate/i }))).toBeTruthy();
   });
 });

@@ -6,7 +6,7 @@ export const priorityOf = (i: { priority?: Priority }): Priority => i.priority ?
 export type Photo = { id: string; marked: string; orig: string };
 export type Idea = {
   id: string; title: string; pitch: string; sections: Sections; transcript: string; talkMs: number; photos: Photo[];
-  priority: Priority; createdAt: number; updatedAt: number; tidy: 'none' | 'pending' | 'ok' | 'failed';
+  priority: Priority; /** True once the knob has been turned (or confirmed) for this idea. */ prioritySet?: boolean; createdAt: number; updatedAt: number; tidy: 'none' | 'pending' | 'ok' | 'failed';
   send?: { state: 'sending' | 'failed'; error?: string };
   folder?: string; sentAt?: number; status: 'open' | 'sent';
 };

@@ -89,3 +89,10 @@
 .sticker { position: absolute; right: 8px; top: 12px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; z-index: 3;
   background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.45), transparent 55%), var(--c); box-shadow: 0 1px 2px rgba(0,0,0,.45), inset 0 -1px 2px rgba(0,0,0,.25); transform: rotate(-8deg); }
 .sticker .ico { width: 17px; height: 17px; stroke-width: 2.4; }
+/* "Did you set me?" — the knob wiggles and its marks blink; Send's ring turns amber until you answer. */
+.pknob.nudge .pk-cap { animation: knobwiggle .5s ease-in-out 3; }
+.pknob.nudge .pk-mark { animation: markblink .7s ease-in-out infinite alternate; }
+.pknob.nudge::after { content: ""; position: absolute; left: 50%; top: 38px; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; border: 2px solid #f2b632; box-shadow: 0 0 12px rgba(242,182,50,.7); animation: markblink .7s ease-in-out infinite alternate; pointer-events: none; }
+.sendwrap.ask .hold { box-shadow: 0 0 0 3px #f2b632, 0 0 14px rgba(242,182,50,.6); }
+@keyframes knobwiggle { 0%, 100% { transform: rotate(var(--a)); } 25% { transform: rotate(calc(var(--a) - 14deg)); } 75% { transform: rotate(calc(var(--a) + 14deg)); } }
+@keyframes markblink { from { opacity: .35; } to { opacity: 1; } }

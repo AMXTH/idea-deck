@@ -40,6 +40,8 @@ export function Recorder({ id }: { id?: string }) {
   const [level, setLevel] = useState(0);
   const [interim, setInterim] = useState('');
   const [summary, setSummary] = useState(false);
+  const [nudge, setNudge] = useState(false);
+  const nudgeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [markup, setMarkup] = useState<{ src: string; orig: string; replace?: string } | null>(null);
   const live = useRef<Live | null>(null);
   const idRef = useRef(id);
@@ -132,8 +134,17 @@ export function Recorder({ id }: { id?: string }) {
     const settingsNow = useSettings.getState();
     if (!settingsNow.ghToken) { toast({ msg: 'Add a GitHub token in Settings first', tone: 'bad' }, 5000); return; }
     const iid = idRef.current; if (!iid) return;
-    const cur = store().ideas.find((i) => i.id === iid); if (!cur) return;
-    store().update(iid, { send: { state: 'sending' } });
+    let cur = store().ideas.find((i) => i.id === iid); if (!cur) return;
+    // Never turned the knob? Wiggle it first. Turn it, or hold Send again to keep where it is.
+    if (!cur.prioritySet && !nudge) {
+      setNudge(true); buzz(60);
+      if (nudgeTimer.current) clearTimeout(nudgeTimer.current);
+      nudgeTimer.current = setTimeout(() => setNudge(false), 8000);
+      return;
+    }
+    setNudge(false);
+    store().update(iid, { prioritySet: true, send: { state: 'sending' } });
+    cur = store().ideas.find((i) => i.id === iid)!;
     try {
       const { folder } = await sendIdea(cur, settingsNow.ideasRepo, settingsNow.ghToken);
       store().markSent(iid, folder);
@@ -165,7 +176,7 @@ export function Recorder({ id }: { id?: string }) {
             </div>
           : <div className="spk body-taupe"><div className="grille">{interim && <span className="interim">{interim}</span>}</div></div>}
         <div className="panel body-taupe">
-          <PriorityKnob value={idea ? priorityOf(idea) : 'secondary'} onChange={(p) => store().update(ensure(), { priority: p })} />
+          <PriorityKnob value={idea ? priorityOf(idea) : 'secondary'} onChange={(p) => { setNudge(false); store().update(ensure(), { priority: p, prioritySet: true }); }} nudge={nudge} />
           <SegMeter level={level} />
           <span className="ctl"><Counter value={minutesOf(idea ?? { talkMs: 0 })} label={`${minutesOf(idea ?? { talkMs: 0 })} minutes talked`} /><span className="cap dark">min</span></span>
         </div>
@@ -183,7 +194,7 @@ export function Recorder({ id }: { id?: string }) {
             <Pad label="Add photo" onPress={() => file.current?.click()}><Icon name="camera" />{idea && idea.photos.length > 0 && <span className="badge">{idea.photos.length}</span>}</Pad>
             <span className="cap">photo</span>
           </span>
-          <span className="sendwrap">
+          <span className={`sendwrap ${nudge ? 'ask' : ''}`}>
             {idea?.send?.state === 'failed' && <span className="lamp red" aria-label="Last send failed" />}
             <HoldButton label="Send to GitHub" disabled={!hasWords || sending || idea?.tidy === 'pending'} onConfirm={() => void send()}
               caption={sending ? 'sending' : idea?.tidy === 'pending' ? 'tidying' : 'hold · send'}><Icon name="send" /></HoldButton>

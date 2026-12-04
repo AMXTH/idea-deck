@@ -105,6 +105,38 @@ export async function rehash(entry: IndexEntry, repo: string, token: string, fet
     title: String(meta.title ?? entry.title), pitch: String(meta.pitch ?? entry.pitch), sections, transcript,
     talkMs: (typeof meta.minutes === 'number' ? meta.minutes : entry.minutes) * 60000,
     priority: PRIORITIES.includes(meta.priority as Priority) ? (meta.priority as Priority) : entry.priority ?? 'secondary',
-    photos, folder: entry.folder, tidy: 'ok', updatedAt: Date.now(),
+    prioritySet: true, photos, folder: entry.folder, tidy: 'ok', updatedAt: Date.now(),
   };
+}
+
+/** Writes `files` (path → text) on top of main as ONE commit. */
+async function commitText(gh: ReturnType<typeof client>, files: Record<string, string>, message: string) {
+  const ref = await gh<{ object: { sha: string } }>(`/git/ref/heads/${BRANCH}`);
+  const parent = ref!.object.sha;
+  const base = await gh<{ tree: { sha: string } }>(`/git/commits/${parent}`);
+  const tree = [];
+  for (const [path, content] of Object.entries(files)) {
+    const b = await gh<{ sha: string }>('/git/blobs', 'POST', { content, encoding: 'utf-8' });
+    tree.push({ path, sha: b!.sha, mode: '100644', type: 'blob' });
+  }
+  const t = await gh<{ sha: string }>('/git/trees', 'POST', { base_tree: base!.tree.sha, tree });
+  const c = await gh<{ sha: string }>('/git/commits', 'POST', { message, tree: t!.sha, parents: [parent] });
+  await gh(`/git/refs/heads/${BRANCH}`, 'PATCH', { sha: c!.sha });
+}
+
+/** Changes a sent idea's priority: the `priority:` line in its idea.md and its entry in ideas/index.json, in one commit. */
+export async function setPriority(folder: string, priority: Priority, repo: string, token: string, fetchImpl: typeof fetch = fetch.bind(globalThis)): Promise<void> {
+  const gh = client(repo, token, fetchImpl);
+  const md = await readText(gh, `ideas/${folder}/idea.md`);
+  if (md === null) throw new Error(`No idea.md in ${folder}`);
+  const head = md.match(/^---\n[\s\S]*?\n---/);
+  if (!head) throw new Error('idea.md has no header');
+  const newHead = /\npriority:.*/.test(head[0])
+    ? head[0].replace(/\npriority:.*/, `\npriority: ${priority}`)
+    : /\nstatus:.*/.test(head[0]) ? head[0].replace(/(\nstatus:.*)/, `$1\npriority: ${priority}`) : head[0].replace(/\n---$/, `\npriority: ${priority}\n---`);
+  const indexText = await readText(gh, 'ideas/index.json');
+  const index: IndexEntry[] = indexText ? JSON.parse(indexText) : [];
+  const next = index.map((e) => (e.folder === folder ? { ...e, priority } : e));
+  const title = index.find((e) => e.folder === folder)?.title ?? folder;
+  await commitText(gh, { [`ideas/${folder}/idea.md`]: newHead + md.slice(head[0].length), 'ideas/index.json': JSON.stringify(next, null, 2) + '\n' }, `Priority: ${title} → ${priority}`);
 }

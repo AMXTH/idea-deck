@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { sendIdea, listArchive, loadIdea, rehash } from '../src/core/ideasRepo';
+import { sendIdea, listArchive, loadIdea, rehash, setPriority } from '../src/core/ideasRepo';
 import { ideaMarkdown } from '../src/core/format';
 import { blankIdea, type Idea } from '../src/core/idea';
 
@@ -91,5 +91,27 @@ describe('ideas repo', () => {
     expect(back.photos).toHaveLength(1);
     expect(back.photos[0].marked.startsWith('data:image/jpeg;base64,')).toBe(true);
     expect(back.tidy).toBe('ok');
+  });
+
+  it('changes a sent idea\'s priority in idea.md and the index, as one commit', async () => {
+    const md = ideaMarkdown({ ...idea(), priority: 'secondary' });
+    const index = [{ folder: 'f1', title: 'Thirsty Plant', pitch: 'p', minutes: 12, sentAt: 5, priority: 'secondary' }, { folder: 'f2', title: 'Other', pitch: '', minutes: 1, sentAt: 4 }];
+    const g = fakeGitHub({ files: { 'ideas/f1/idea.md': md, 'ideas/index.json': JSON.stringify(index) } });
+    await setPriority('f1', 'immediate', 'o/r', 'tok', g.fetchImpl);
+    const blobs = g.calls.filter((c) => c.method === 'POST' && c.path === '/git/blobs').map((c) => c.body.content as string);
+    expect(blobs.find((b) => b.includes('title:'))).toContain('\npriority: immediate\n');
+    expect(blobs.find((b) => b.includes('title:'))).not.toContain('priority: secondary');
+    const nextIndex = JSON.parse(blobs.find((b) => b.trim().startsWith('['))!);
+    expect(nextIndex.map((e: any) => e.priority)).toEqual(['immediate', undefined]);
+    expect(g.calls.filter((c) => c.path === '/git/commits' && c.method === 'POST')).toHaveLength(1);
+    expect(g.calls.find((c) => c.path === '/git/commits' && c.method === 'POST')!.body.message).toBe('Priority: Thirsty Plant → immediate');
+  });
+
+  it('adds a priority line to idea.md files written before priorities existed', async () => {
+    const md = ideaMarkdown(idea()).replace(/\npriority: \w+/, '');
+    const g = fakeGitHub({ files: { 'ideas/f1/idea.md': md, 'ideas/index.json': '[]' } });
+    await setPriority('f1', 'distant', 'o/r', 'tok', g.fetchImpl);
+    const blob = g.calls.filter((c) => c.path === '/git/blobs').map((c) => c.body.content as string).find((b) => b.includes('title:'))!;
+    expect(blob).toMatch(/status: new\npriority: distant\n/);
   });
 });

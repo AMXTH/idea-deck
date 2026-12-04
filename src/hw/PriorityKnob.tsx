@@ -10,12 +10,12 @@ export const PRIORITY_LOOK: Record<Priority, { icon: 'flame' | 'pot' | 'scope'; 
 };
 
 /** A knurled three-detent knob: telescope (far off), steaming pot (stewing), flame (right now). Tap clicks it round; drag turns it. */
-export function PriorityKnob({ value, onChange }: { value: Priority; onChange(p: Priority): void }) {
+export function PriorityKnob({ value, onChange, nudge }: { value: Priority; onChange(p: Priority): void; nudge?: boolean }) {
   const drag = useRef<{ x: number; moved: boolean } | null>(null);
   const idx = PRIORITIES.indexOf(value);
   const set = (i: number) => { const p = PRIORITIES[Math.max(0, Math.min(2, i))]; if (p !== value) { buzz(8); onChange(p); } };
   return (
-    <span className="pknob">
+    <span className={`pknob ${nudge ? 'nudge' : ''}`}>
       {PRIORITIES.map((p) => {
         const L = PRIORITY_LOOK[p];
         return <span key={p} className={`pk-mark ${p === value ? 'on' : ''}`} style={{ ['--a' as string]: `${L.angle}deg`, color: L.color }} aria-hidden="true"><Icon name={L.icon} size={16} /></span>;
