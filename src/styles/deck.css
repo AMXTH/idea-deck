@@ -1,0 +1,44 @@
+/* Deck: a wallet of cassettes. Tapes overlap so each marker title shows; the front one is whole. */
+.deck { height: 100dvh; min-height: 0; }
+.wallet { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; perspective: 900px; --tilt: 0deg; padding: 8px 2px 14px; scrollbar-width: none; overscroll-behavior: contain; }
+.wallet::-webkit-scrollbar { display: none; }
+.stack { display: flex; flex-direction: column; min-height: 100%; justify-content: flex-end; transform-style: preserve-3d; }
+.tape { position: relative; display: block; width: 100%; height: 206px; flex: none; border: 0; padding: 0; cursor: pointer; text-align: left; border-radius: 12px; isolation: isolate;
+  margin-top: -140px; transform-origin: 50% 0; transform: rotateX(var(--tilt)) rotate(var(--r, 0deg)); transition: transform .45s cubic-bezier(.2,1.6,.4,1);
+  background: radial-gradient(90% 60% at 22% 0%, rgba(255,255,255,.12), transparent 60%), linear-gradient(170deg, #2e3134, #16181a 70%, #0e0f10);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.16), inset 0 -3px 0 rgba(0,0,0,.6), 0 -1px 0 rgba(0,0,0,.4), 0 8px 12px -6px rgba(0,0,0,.6), 0 24px 30px -18px rgba(0,0,0,.75); }
+.tape:first-child { margin-top: 0; }
+.tape:active { filter: brightness(1.06); }
+.tape .scr { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #6b6f73, #25282a); box-shadow: inset 0 0 0 1px #0a0a0a, 0 1px 0 rgba(255,255,255,.12); z-index: 2; }
+.tape .scr::after { content: ""; position: absolute; left: 2px; right: 2px; top: 4px; height: 1px; background: #0a0a0a; transform: rotate(40deg); }
+.s1 { left: 6px; top: 6px } .s2 { right: 6px; top: 6px } .s3 { left: 6px; bottom: 6px } .s4 { right: 6px; bottom: 6px }
+.lab { position: absolute; left: 16px; right: 16px; top: 14px; height: 134px; border-radius: 7px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), 0 1px 0 rgba(255,255,255,.08); }
+.lab::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply;
+  background: linear-gradient(115deg, transparent 62%, rgba(255,255,255,.22) 62% 66%, transparent 66% 70%, rgba(255,255,255,.16) 70% 72%, transparent 72%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.strip { position: absolute; left: 10px; right: 10px; top: 8px; height: 44px; border-radius: 3px; background: #f3ead2; padding: 0 8px; background-image: linear-gradient(transparent 31px, rgba(40,40,60,.35) 31px 32px, transparent 32px); }
+.mk { font: 400 19px/32px var(--marker); color: #1e2433; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.pt { position: absolute; left: 12px; right: 12px; top: 54px; font: 700 17px/18px var(--hand); color: #1e2433; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.win { position: absolute; left: 50%; top: 78px; width: 150px; height: 42px; margin-left: -75px; border-radius: 22px; background: #151618; display: flex; align-items: center; justify-content: space-between; padding: 0 6px; box-shadow: inset 0 2px 4px #000, 0 1px 0 rgba(255,255,255,.3); }
+.reel { width: 32px; height: 32px; border-radius: 50%; background: repeating-conic-gradient(#d9d9d6 0 22deg, #9a9a96 22deg 30deg), #ddd; position: relative; box-shadow: inset 0 0 0 4px #ecebe7, 0 0 0 2px #2a2b2d; }
+.reel::after { content: ""; position: absolute; inset: 11px; border-radius: 50%; background: #151618; }
+.mid { width: 52px; height: 28px; border-radius: 3px; background: linear-gradient(90deg, #3b2417 0 26%, #f5f2ea 26% 74%, #3b2417 74%); box-shadow: inset 0 0 0 2px #0e0f10; }
+.lab .cnt { position: absolute; right: 10px; bottom: 9px; }
+.lab .dt { position: absolute; left: 12px; bottom: 6px; font: 700 16px var(--hand); color: #1e2433; }
+.foot { position: absolute; left: 50%; bottom: 0; width: 200px; height: 44px; margin-left: -100px; background: linear-gradient(#1c1e20, #101112); clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.1); }
+.foot b { position: absolute; bottom: 9px; width: 11px; height: 11px; border-radius: 50%; background: #050505; box-shadow: 0 1px 0 rgba(255,255,255,.12); }
+.foot b:nth-child(1) { left: 36px } .foot b:nth-child(2) { left: 66px; width: 8px; height: 8px; border-radius: 2px } .foot b:nth-child(3) { right: 66px; width: 8px; height: 8px; border-radius: 2px } .foot b:nth-child(4) { right: 36px }
+.L-teal .lab { background: linear-gradient(#3fb7b3, #2aa29e) } .L-stripe .lab { background: linear-gradient(#d9473b 0 40%, #ecdcb0 40% 78%, #d9473b 78%) }
+.L-mustard .lab { background: linear-gradient(#f2c53d, #e3ad22) } .L-cream .lab { background: linear-gradient(#e9e2cf, #d8cfb8) } .L-cream .strip { background-color: #fffaf0 }
+.L-sky .lab { background: linear-gradient(#8fb9d9, #6d9cc2) } .L-rose .lab { background: linear-gradient(#e7a0a6, #d77f88) }
+.newbtn { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; border: 0; border-radius: 16px; font: 700 15px var(--display); color: #fff; cursor: pointer; flex: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0) 0 6px, rgba(0,0,0,.14) 6px 7.5px), linear-gradient(170deg, #ee5a48, #c2321f);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), inset 0 -4px 0 #8a1f14, 0 2px 1px #000, 0 10px 16px -8px rgba(0,0,0,.8); }
+.newbtn:active { transform: translateY(2px); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.3), inset 0 -2px 0 #8a1f14, 0 1px 1px #000; }
+.newbtn i { width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.menu { display: flex; flex-direction: column; gap: 8px; }
+.menu b { font: 700 16px var(--display); padding: 4px 4px 8px; }
+.menu button { display: flex; align-items: center; gap: 12px; min-height: 48px; border: 0; border-radius: 12px; background: rgba(255,255,255,.06); padding: 0 14px; text-align: left; cursor: pointer; }
+.menu button svg { width: 20px; height: 20px; }
+.menu .danger { color: #ff9a8a; }
+@media (prefers-reduced-motion: reduce) { .tape { transform: rotate(var(--r, 0deg)); } }

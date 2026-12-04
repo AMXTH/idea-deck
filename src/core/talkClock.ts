@@ -19,3 +19,9 @@ export function createTalkClock(now: () => number = Date.now) {
     },
   };
 }
+
+/** The recorder pauses itself after `after` ms with no voice and wakes the moment voice returns. */
+export function createPauseGate(now: () => number = Date.now, after = 10_000) {
+  let last = now();
+  return { wake() { last = now(); }, paused: () => now() - last > after };
+}
