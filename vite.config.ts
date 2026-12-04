@@ -1,9 +1,13 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { execSync } from 'node:child_process';
+
+const sha = (() => { try { return execSync('git rev-parse --short HEAD').toString().trim(); } catch { return 'local'; } })();
 
 export default defineConfig({
   base: '/idea-deck/',
+  define: { __BUILD__: JSON.stringify(`${sha} · ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`) },
   plugins: [
     react(),
     VitePWA({

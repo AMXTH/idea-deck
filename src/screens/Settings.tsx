@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pad, Icon, Slide } from '../hw';
 import { applyTable, useSettings } from '../core/settings';
 import { go } from '../core/route';
+import { MicCheck, BUILD } from './MicCheck';
 
 function Secret({ label, value, onSave, placeholder }: { label: string; value: string; onSave(v: string): void; placeholder: string }) {
   const [v, setV] = useState(value);
@@ -39,6 +40,11 @@ export function Settings() {
         <div className="set-row"><span>Haptics</span><Slide on={s.haptics} onToggle={(v) => s.set({ haptics: v })} label="Haptics" /></div>
       </section>
       <section className="set body-graphite">
+        <h4>Microphone</h4>
+        <p>If REC hears nothing, run this and send Claude a screenshot of the list.</p>
+        <MicCheck />
+      </section>
+      <section className="set body-graphite">
         <h4>Archive</h4>
         <p>Sent ideas live in <b>{s.ideasRepo}</b>. Open one to review it or bring it back to the recorder.</p>
         <button type="button" className="newbtn sm" onClick={() => go('#archive')}><Icon name="box" size={18} />Open archive</button>
@@ -56,6 +62,7 @@ export function Settings() {
         <Secret label="API key" value={s.claudeKey} placeholder="sk-ant-…" onSave={(v) => s.set({ claudeKey: v })} />
         <p className="help">Used only to tidy your words into the summary (a small, cheap model). It's stored on this phone and sent only to Anthropic. Get one at console.anthropic.com.</p>
       </section>
+      <p className="build">Build {BUILD}</p>
     </div>
   );
 }
