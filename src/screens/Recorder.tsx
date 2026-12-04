@@ -184,7 +184,7 @@ export function Recorder({ id }: { id?: string }) {
           <div className="recwrap">
             <div className="tallywrap">
               <span className={`tally ${recording ? (paused ? 'paused' : 'on') : ''}`}><span className={`lamp ${recording ? (paused ? 'amber pulse' : 'red') : ''}`} />{recording ? (paused ? 'PAUSED · SPEAK TO RESUME' : 'REC · LATCHED') : 'REC'}</span>
-              <RecKey down={recording} onToggle={() => (live.current ? stop() : void start())} label={recording ? 'Record (on, press to stop)' : 'Record'} />
+              <RecKey down={recording} paused={paused} onToggle={() => (live.current ? stop() : void start())} label={recording ? 'Record (on, press to stop)' : 'Record'} />
             </div>
           </div>
         )}

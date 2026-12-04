@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { buzz } from '../core/haptics';
 import { Pad, Icon } from '../hw';
 import { Tape, hashOf } from './Tape';
 import { openIdeas, useIdeas } from '../core/ideas';
@@ -12,7 +14,11 @@ export function Deck() {
   const remove = useIdeas((s) => s.remove);
   const restore = useIdeas((s) => s.restore);
   const toast = useToast((s) => s.show);
-  const open = openIdeas(ideas).reverse(); // oldest at the back, newest in front
+  const list = openIdeas(ideas); // most pressing first
+  const [front, setFront] = useState(0);
+  const n = list.length, f = n ? ((front % n) + n) % n : 0;
+  // Back to front: the tape after the front one sits just behind it, so fast-forward pulls it forward.
+  const open = Array.from({ length: n }, (_, k) => list[(f + n - 1 - k) % n]);
   const [menu, setMenu] = useState<Idea | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const last = useRef({ y: 0, t: 0 });
@@ -30,6 +36,27 @@ export function Deck() {
     settle.current = setTimeout(() => b.style.setProperty('--tilt', '0deg'), 90);
   };
 
+  /** Rewind / fast-forward: bring the previous / next tape to the front, with a slide where the browser can. */
+  const step = (d: 1 | -1) => {
+    if (n < 2) return;
+    buzz(6);
+    const b = box.current;
+    if (b) { b.style.setProperty('--tilt', `${d * -7}deg`); if (settle.current) clearTimeout(settle.current); settle.current = setTimeout(() => b.style.setProperty('--tilt', '0deg'), 140); }
+    const go = () => flushSync(() => setFront((x) => x + d));
+    const vt = (document as any).startViewTransition;
+    if (vt && !matchMedia('(prefers-reduced-motion: reduce)').matches) vt.call(document, go); else go();
+  };
+  const hold = useRef<{ t?: ReturnType<typeof setTimeout>; i?: ReturnType<typeof setInterval>; repeated?: boolean }>({});
+  const holdStart = (d: 1 | -1) => { hold.current.repeated = false; hold.current.t = setTimeout(() => { hold.current.i = setInterval(() => { hold.current.repeated = true; step(d); }, 280); }, 420); };
+  const holdEnd = () => { clearTimeout(hold.current.t); clearInterval(hold.current.i); };
+  const transport = (d: 1 | -1, label: string, icon: 'rew' | 'ff') => (
+    <span className="bay mini">
+      <button type="button" className="key mini dark" aria-label={label} disabled={n < 2}
+        onPointerDown={() => holdStart(d)} onPointerUp={holdEnd} onPointerLeave={holdEnd} onPointerCancel={holdEnd}
+        onClick={() => { if (hold.current.repeated) { hold.current.repeated = false; return; } step(d); }}><Icon name={icon} size={20} /></button>
+    </span>
+  );
+
   const del = (i: Idea) => {
     setMenu(null); remove(i.id);
     toast({ msg: `Deleted “${i.title || 'Untitled idea'}”`, action: { label: 'Undo', run: () => restore(i) } }, 6000);
@@ -45,13 +72,17 @@ export function Deck() {
       <div className="wallet" ref={box} onScroll={onScroll}>
         <div className="stack">
           {open.length === 0 && <Tape blank />}
-          {open.map((i, n) => (
-            <Tape key={i.id} idea={i} style={{ ['--r' as string]: n === open.length - 1 ? '0deg' : `${((hashOf(i.id) % 7) - 3) * 0.25}deg` }}
+          {open.map((i, k) => (
+            <Tape key={i.id} idea={i} style={{ viewTransitionName: `tape-${i.id}`, ['--r' as string]: k === open.length - 1 ? '0deg' : `${((hashOf(i.id) % 7) - 3) * 0.25}deg` }}
               onOpen={() => go(`#rec/${i.id}`)} onLongPress={() => setMenu(i)} />
           ))}
         </div>
       </div>
-      <button type="button" className="newbtn" onClick={() => go('#rec')}><i />New idea</button>
+      <div className="transport">
+        {transport(-1, 'Rewind', 'rew')}
+        <span className="bay mini new"><button type="button" className="key mini" aria-label="New idea" onClick={() => { buzz(14); go('#rec'); }}><Icon name="bulb" size={24} /></button></span>
+        {transport(1, 'Fast forward', 'ff')}
+      </div>
       {menu && (
         <div className="sheet" onClick={() => setMenu(null)}>
           <div className="panel body-graphite menu" onClick={(e) => e.stopPropagation()}>

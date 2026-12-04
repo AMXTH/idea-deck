@@ -1,8 +1,14 @@
 /* Hardware kit: bodies, pads, latching key, meter, counter, switch, hold button, wear. */
 .body-graphite { position: relative; isolation: isolate; color: #ece7dc;
-  background: radial-gradient(90% 55% at 22% 0%, rgba(255,255,255,.09), transparent 60%), linear-gradient(158deg, #3c4246, #25292c 55%, #1b1e20);
-  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.14), inset 0 -5px 0 rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.035), 0 1px 1px rgba(0,0,0,.55), 0 10px 14px -6px rgba(0,0,0,.65), 0 34px 44px -22px rgba(0,0,0,.8); }
-:root[data-surface=milk] .body-graphite { box-shadow: inset 0 1.5px 0 rgba(255,255,255,.14), inset 0 -5px 0 rgba(0,0,0,.45), 0 1px 1px rgba(0,0,0,.4), 0 10px 14px -6px rgba(0,0,0,.4), 0 34px 44px -22px rgba(0,0,0,.5); }
+  background: radial-gradient(70% 22px at 50% 0%, rgba(255,255,255,.13), transparent 100%), radial-gradient(85% 50% at 50% 0%, rgba(255,255,255,.08), transparent 62%), linear-gradient(180deg, #3d4347, #272b2e 50%, #1c1f21);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.24), inset 0 5px 0 rgba(255,255,255,.05), inset 0 8px 9px -6px rgba(255,255,255,.12),  /* top lip + gloss, mirroring the bottom */
+    inset 0 -5px 0 rgba(0,0,0,.45), inset 0 -6px 0 rgba(255,255,255,.05),
+    0 0 0 1px rgba(255,255,255,.04), 0 -1px 0 rgba(255,255,255,.05), 0 -6px 12px -6px rgba(0,0,0,.7),  /* top edge lifts off the table */
+    0 1px 1px rgba(0,0,0,.55), 0 10px 14px -6px rgba(0,0,0,.65), 0 34px 44px -22px rgba(0,0,0,.8); }
+:root[data-surface=milk] .body-graphite { box-shadow: inset 0 1.5px 0 rgba(255,255,255,.24), inset 0 5px 0 rgba(255,255,255,.05), inset 0 8px 9px -6px rgba(255,255,255,.12),
+    inset 0 -5px 0 rgba(0,0,0,.45), inset 0 -6px 0 rgba(255,255,255,.05), 0 -1px 0 rgba(255,255,255,.6), 0 -5px 10px -6px rgba(0,0,0,.28),
+    0 1px 1px rgba(0,0,0,.4), 0 10px 14px -6px rgba(0,0,0,.4), 0 34px 44px -22px rgba(0,0,0,.5); }
 .body-taupe { background: linear-gradient(158deg, #bdb6a7, #948d7f); color: #2b2a27;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(0,0,0,.3), 0 2px 3px rgba(0,0,0,.6); }
 .pad { position: relative; display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 0; border-radius: 12px; padding: 0 10px; cursor: pointer; color: #e4e1da; touch-action: manipulation;
@@ -25,10 +31,20 @@
   box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 1px 0 0 rgba(255,255,255,.12), inset 0 -16px 0 #6d1914, inset 0 -17px 0 rgba(255,255,255,.12), 0 6px 8px rgba(0,0,0,.7);
   transition: transform .08s, box-shadow .08s, filter .08s; }
 .key::before { content: ""; position: absolute; left: 10px; right: 10px; top: 46%; height: 1px; background: rgba(0,0,0,.25); box-shadow: 0 1px 0 rgba(255,255,255,.1); }
-.key i { width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff, #e9e3d8); box-shadow: inset 0 -2px 2px rgba(0,0,0,.25); }
+/* REC symbol: two halves that make a circle, a square, or pause bars. ~0.22 s, quick enough to see the shape change. */
+.glyph { display: flex; justify-content: center; align-items: center; width: 34px; height: 30px; gap: 0; transition: gap .22s cubic-bezier(.4,0,.2,1), filter .22s; }
+.glyph b { display: block; width: 15px; height: 30px; background: linear-gradient(180deg, #fff, #e6e0d4); box-shadow: inset 0 -2px 1px -1px rgba(0,0,0,.18);
+  transition: width .22s cubic-bezier(.4,0,.2,1), height .22s cubic-bezier(.4,0,.2,1), border-radius .22s cubic-bezier(.4,0,.2,1), background .22s, box-shadow .22s; }
+.glyph b:first-child { border-radius: 15px 0 0 15px; } .glyph b:last-child { border-radius: 0 15px 15px 0; }
+.glyph[data-mode=rec] b { width: 13px; height: 26px; background: linear-gradient(180deg, #fff, #ffd3cb); box-shadow: none; }
+.glyph[data-mode=rec] { filter: drop-shadow(0 0 6px rgba(255,120,100,.75)); }
+.glyph[data-mode=rec] b:first-child { border-radius: 3px 0 0 3px; } .glyph[data-mode=rec] b:last-child { border-radius: 0 3px 3px 0; }
+.glyph[data-mode=paused] { gap: 8px; }
+.glyph[data-mode=paused] b { width: 8px; height: 24px; border-radius: 2px !important; background: linear-gradient(180deg, #fff8e4, #f6d58a); box-shadow: none; }
+.glyph[data-mode=paused] { filter: drop-shadow(0 0 6px rgba(242,182,50,.75)); }
 .key.down { transform: translateY(12px) scaleY(.96); filter: brightness(.9);
   box-shadow: inset 0 14px 14px -6px rgba(0,0,0,.75), inset 0 -4px 0 #6d1914, 0 1px 2px rgba(0,0,0,.8); }
-.key.down i { background: radial-gradient(circle at 40% 35%, #fff, #ffd3cb); box-shadow: 0 0 12px 3px rgba(255,120,100,.55); }
+
 /* meter */
 .meter { display: grid; gap: 5px; }
 .meter .row { display: grid; grid-template-columns: 10px repeat(10, minmax(0, 1fr)); gap: 3px; align-items: center; }

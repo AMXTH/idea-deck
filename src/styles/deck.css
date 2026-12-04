@@ -78,3 +78,22 @@
 .arc-sticker { position: absolute; right: 12px; top: 10px; width: 40px; height: 40px; border: 0; padding: 0; cursor: pointer; transition: transform .15s; }
 .arc-sticker:active { transform: rotate(-8deg) scale(.9); }
 .arc-sticker .ico { width: 20px; height: 20px; }
+/* Transport row: rewind · new idea · fast-forward, small cousins of the REC key, each in its own bay. */
+.transport { display: flex; justify-content: center; align-items: flex-end; gap: 16px; flex: none; padding-bottom: 2px; }
+.bay.mini { width: 74px; height: 70px; padding: 6px; border-radius: 9px; }
+.bay.mini.new { width: 96px; height: 84px; }
+.key.mini { padding: 0 0 16px; border-radius: 5px 5px 3px 3px;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0) 0 3px, rgba(0,0,0,.22) 3px 4.5px, rgba(255,255,255,.08) 4.5px 5px) top / 100% 38% no-repeat,
+    radial-gradient(120% 70% at 30% 10%, rgba(255,255,255,.18), rgba(255,255,255,0) 60%), linear-gradient(176deg, #c23a30, #9a2820 70%, #86211b);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), inset 1px 0 0 rgba(255,255,255,.12), inset 0 -9px 0 #6d1914, inset 0 -10px 0 rgba(255,255,255,.12), 0 5px 7px rgba(0,0,0,.7); color: #fff; }
+.key.mini::before { top: 40%; left: 8px; right: 8px; }
+.key.mini .ico { filter: drop-shadow(0 1px 0 rgba(0,0,0,.35)); }
+.bay.mini.new .key.mini .ico { stroke-width: 2.3; color: #fff7dc; filter: drop-shadow(0 0 6px rgba(255,230,150,.55)); }
+.key.mini.dark { color: #e4e1da;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0) 0 3px, rgba(0,0,0,.3) 3px 4.5px, rgba(255,255,255,.06) 4.5px 5px) top / 100% 38% no-repeat,
+    radial-gradient(120% 70% at 30% 10%, rgba(255,255,255,.14), rgba(255,255,255,0) 60%), linear-gradient(176deg, #464c50, #2c3033 70%, #232629);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.22), inset 1px 0 0 rgba(255,255,255,.08), inset 0 -9px 0 #17191b, inset 0 -10px 0 rgba(255,255,255,.08), 0 5px 7px rgba(0,0,0,.7); }
+.key.mini:active:not(:disabled) { transform: translateY(6px) scaleY(.96); filter: brightness(.92);
+  box-shadow: inset 0 8px 10px -5px rgba(0,0,0,.75), inset 0 -3px 0 rgba(0,0,0,.4), 0 1px 2px rgba(0,0,0,.8); }
+.key.mini:disabled { opacity: .45; cursor: default; }
+::view-transition-group(*) { animation-duration: .28s; animation-timing-function: cubic-bezier(.3,1.25,.5,1); }
