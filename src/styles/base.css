@@ -1,0 +1,44 @@
+/* Table, type and layout. One key light from the upper left. */
+:root {
+  --ink: #ece7dc; --mute: #a3a29d; --faint: rgba(255,255,255,.16); --table: #202224;
+  --red: #e5493a; --good: #7fe0a0; --bad: #ff8a78;
+  --font: 'Inter', system-ui, sans-serif; --display: 'Archivo', 'Inter', system-ui, sans-serif;
+  --marker: 'Permanent Marker', 'Comic Sans MS', cursive; --hand: 'Caveat', 'Comic Sans MS', cursive;
+  color-scheme: dark;
+}
+:root[data-surface=milk] { --ink: #2b2a27; --mute: #6f6a60; --faint: rgba(0,0,0,.16); --table: #e4e3df; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--table); }
+html, body, #root { height: 100%; }
+body { margin: 0; color: var(--ink); font: 15px/1.45 var(--font); overflow-x: clip; overscroll-behavior: none; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>"),
+    radial-gradient(95% 60% at 40% 8%, rgba(255,255,255,.075), transparent 65%),
+    radial-gradient(150% 95% at 50% 112%, rgba(0,0,0,.6), transparent 64%);
+  background-size: 220px 220px, 600px 600px, 100% 100%, 100% 100%;
+}
+:root[data-surface=milk] body::before {
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .33 0 0 0 0 .32 0 0 0 0 .3 0 0 0 .15 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .39 0 0 0 0 .37 0 0 0 .08 0'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>"),
+    radial-gradient(100% 65% at 35% -6%, rgba(255,255,255,.9), transparent 62%),
+    radial-gradient(150% 95% at 50% 116%, rgba(60,58,52,.2), transparent 64%);
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid #f2b632; outline-offset: 3px; }
+.screen { min-height: 100%; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px;
+  padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)); }
+.bar { display: flex; align-items: center; gap: 10px; }
+.bar .title { flex: 1; text-align: center; font: 700 16px/1.2 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar .title small { display: block; font: 400 11.5px var(--font); color: var(--mute); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.toast { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 60;
+  background: #111214; color: #eee; border-radius: 12px; padding: 10px 14px; display: flex; gap: 12px; align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5); font-size: 14px; max-width: calc(100% - 28px); }
+.toast button { background: none; border: 0; color: #f2b632; font-weight: 700; min-height: 36px; }
+.sheet { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; }
+.sheet > .panel { width: 100%; max-width: 520px; max-height: 92vh; overflow: auto; border-radius: 22px 22px 0 0; padding: 18px 16px max(18px, env(safe-area-inset-bottom)); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

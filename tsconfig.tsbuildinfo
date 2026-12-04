@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/core/haptics.ts","./src/core/idb.ts","./src/core/settings.ts","./src/hw/Counter.tsx","./src/hw/HoldButton.tsx","./src/hw/Icon.tsx","./src/hw/Pad.tsx","./src/hw/RecKey.tsx","./src/hw/SegMeter.tsx","./src/hw/Slide.tsx","./src/hw/Wear.tsx","./src/hw/index.ts"],"version":"5.9.3"}

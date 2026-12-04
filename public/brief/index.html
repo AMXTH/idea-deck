@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idea Deck: design brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm spec sheet for a small, playful device; plain words, every decision kept.
+   IDEA: the product sheet that ships in the box with a pocket recorder.
+   PICTURE: the approved mockups of the recorder and the deck of tapes.
+   COLOUR and TYPE: milky table #e4e3df, graphite #202224, one red REC LED #e5483b. Archivo + Inter.
+   LAYOUT: title and sketch first, then sections down one readable column with a section row. */
+:root{color-scheme:light dark;--bg:light-dark(#e4e3df,#1b1c1e);--ink:light-dark(#202224,#e9e7e2);--mute:light-dark(#5d5e60,#a3a2a0);--card:light-dark(#f4f2ed,#26282b);--line:light-dark(#cfcdc7,#3a3c40);--rec:#e5483b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:26px;margin:44px 0 12px}
+h3{font-size:18px;margin:22px 0 6px}
+p,li{max-width:68ch}
+.lede{font-size:18px;color:var(--mute);margin:14px 0 0}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.scroll{display:flex;gap:16px;overflow-x:auto;padding:10px 0;border-block:1px solid var(--line);margin-top:28px;font-size:14px}
+.scroll a{flex:none;color:var(--ink)}
+/* the drawn screen */
+.phone{background:radial-gradient(120% 80% at 25% 10%,light-dark(#efeee9,#2a2c2f),var(--bg));border-radius:28px;padding:18px;box-shadow:0 1px 2px #0003,0 30px 45px -20px #0005;display:grid;gap:14px;max-width:360px;margin-inline:auto;width:100%}
+.rec{background:linear-gradient(158deg,#3a3c40,#1e1f22);border-radius:18px;padding:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;box-shadow:inset 0 1.5px 0 #ffffff26,inset 0 -4px 0 #0008,0 2px 2px #0006,0 24px 30px -18px #000a}
+.pad{width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ff7466,#c8352a 70%);box-shadow:inset 0 1.5px 0 #fff6,inset 0 -3px 0 #8a1f17,0 3px 4px #0008;display:grid;place-items:center;color:#fff;font:700 13px Archivo}
+.scr{background:radial-gradient(circle at 30% 20%,#1b2422,#070909);border-radius:8px;padding:10px;color:#cfe9dc;font-size:13px;line-height:1.35;box-shadow:inset 0 3px 6px #000c,0 1px 0 #ffffff1a;min-height:74px}
+.led{display:flex;gap:4px;margin-top:6px}.led i{width:7px;height:7px;border-radius:50%;background:#7dffb0;box-shadow:0 0 6px #7dffb0}.led i.o{background:#253;box-shadow:none}
+.deck{position:relative;height:190px}
+.cardx{position:absolute;inset:0 6px auto;background:linear-gradient(158deg,#fbfaf6,#e8e5dc);color:#202224;border-radius:12px;padding:12px 14px;box-shadow:inset 0 1.5px 0 #fff,inset 0 -3px 0 #cbc4b3,0 1px 2px #0004,0 18px 26px -16px #0006;font-size:13px;line-height:1.4}
+.cardx.b1{transform:translateY(-12px) scale(.94);opacity:.7}.cardx.b2{transform:translateY(-22px) scale(.88);opacity:.45}
+.cardx b{font:700 15px Archivo;display:block}
+.cardx ul{margin:6px 0;padding-left:16px}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#5d5e60}
+.send{background:linear-gradient(158deg,#3a3c40,#1e1f22);color:#fff;border-radius:999px;padding:4px 12px;font-weight:600}
+.wallet{display:grid;gap:0}.tile{background:linear-gradient(158deg,#fbfaf6,#e6e2d8);color:#202224;border-radius:12px 12px 4px 4px;padding:10px 14px;display:flex;justify-content:space-between;box-shadow:inset 0 1.5px 0 #fff,0 -1px 0 #0002,0 6px 10px -6px #0005;margin-bottom:-6px;font-size:14px}.tile b{font-family:Archivo}.tile.t2{background:linear-gradient(158deg,#e9a99c,#c96f5f)}.mins{font:600 13px ui-monospace,monospace;background:#202224;color:#eee;padding:1px 6px;border-radius:4px}
+.dev{grid-template-columns:minmax(0,1fr);justify-items:center;gap:16px;padding:18px;position:relative;overflow:hidden}
+.dev::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 37px,#ffffff10 37px 38px,transparent 38px 91px),radial-gradient(60px 40px at 96% 96%,#ffffff1c,transparent),radial-gradient(50px 30px at 4% 4%,#ffffff14,transparent);pointer-events:none}
+.top,.bot{display:flex;justify-content:space-between;align-items:center;width:100%}.dev .led{margin:0}.led i.y{background:#ffc93c;box-shadow:0 0 6px #ffc93c}
+.ctr{display:flex;gap:2px}.ctr span{background:linear-gradient(#fff,#d9d6cf 48%,#c8c4bb 52%,#f2f0ea);color:#202224;font:700 15px ui-monospace,monospace;padding:2px 5px;border-radius:3px;box-shadow:inset 0 1px 2px #0006}
+.pad.big{width:110px;height:110px;border-radius:26px;background:repeating-linear-gradient(0deg,#0000 0 5px,#0000001f 5px 7px),radial-gradient(circle at 35% 28%,#ff7466,#c8352a 72%);font-size:14px}
+.sw,.bot .send{font-size:12px;color:#ddd;background:#ffffff14;border-radius:999px;padding:5px 12px}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:8px}
+/* text bits */
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
+.pick{border-color:var(--rec)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5}
+code{overflow-wrap:anywhere;font-size:.92em}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--rec);color:#fff;margin-left:6px;vertical-align:middle}
+html{scroll-padding-top:20px}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr)}table{font-size:13px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<div class="band"><div class="wrap">
+<div class="hero">
+<div>
+<h1>Idea Deck: talk through a new app idea, send it to Claude</h1>
+<p class="lede">A small, playful Android app shaped like a scuffed journalist’s recorder. Talk through an idea for as long as you like, get an itemized summary you can edit, add marked-up photos, and send it to GitHub as a ready handoff. After that, the idea lives in Claude.</p>
+<p class="lede" style="font-size:15px">Design brief · 4 Dec 2026 · revised and approved 4 Dec · part 1 of 5 (the phone app). The name "Idea Deck" is a working title.</p>
+</div>
+<div>
+<img src="deck.jpg" alt="Mockup: the idle recorder beside the deck of handwritten cassette tapes" style="width:100%;border-radius:16px;display:block;box-shadow:0 20px 40px -20px #0008"><p class="note">Approved mockup: the recorder (left) and the deck of ideas (right).</p>
+</div>
+</div>
+<nav class="scroll"><a href="#why">Why</a><a href="#goals">Goals</a><a href="#constraints">Constraints</a><a href="#approaches">Approaches</a><a href="#screens">How it works</a><a href="#handoff">Handoff format</a><a href="#tidy">Tidying</a><a href="#builder">Left to the builder</a><a href="#calls">Calls made for you</a><a href="#next">What comes next</a></nav>
+
+<h2 id="why">Why it exists</h2>
+<p>App ideas show up at random. Typing them on a phone is slow, and a raw voice memo is hard to review later. Idea Deck is an <strong>inbox for brand-new ideas</strong>, talked through at whatever length they need, not a place to develop them. You talk, review a clean summary, and send it. From then on the idea is discussed, refined, archived or built inside Claude, where a sidebar mod (part 2) lists every open idea.</p>
+<p><strong>Success:</strong> opening the app, saying an idea and sending it takes under a minute. A week later, the handoff in GitHub reads clearly enough that Claude can start building from it with nothing re-explained.</p>
+
+<h2 id="goals">Goals, non-goals, anti-goals</h2>
+<h3>Goals</h3>
+<ul>
+<li>Talk through one idea for as long as you want (a 10-minute or 60-minute rant is normal), with a level meter that shows it's hearing you and a minute counter.</li>
+<li>Get the ramble organized: a summary first, then itemized points, easy to review on a phone.</li>
+<li>A deck of open ideas drawn as a stack of old cassette tapes, titles written in marker, each with its minute counter. Swipe through them with a Google Wallet-like tilt and settle; tap one to load it into the recorder and keep going.</li>
+<li>Edit anything with the phone keyboard. Add more by picking the idea back up and recording again.</li>
+<li>Attach photos and draw on them.</li>
+<li>Send to GitHub as a complete handoff (write-up, transcript, images). Once sent, the idea is archived (hidden). An Archive drawer in Settings brings old ideas back to read or re-hash.</li>
+<li>Carries the app-dev-harness Dev tools panel from the first build, kept apart from the ideas.</li>
+</ul>
+<h3>Non-goals (for now)</h3>
+<ul>
+<li>Several unrelated ideas in one recording (say, a music app and a math app). Each idea gets its own session.</li>
+<li>Developing or discussing ideas after sending. That happens in Claude (re-hash is for adding your own thoughts, not discussion).</li>
+<li>iPhone support, accounts, or syncing between devices.</li>
+</ul>
+<h3>Anti-goals: failure even if it works</h3>
+<ul>
+<li><strong>A cluttered or wordy screen, or an overdone theme.</strong> Tapes appear only as the deck; the recorder has no tape, reels or piano keys. If it looks like a form, a notes app or a music toy, it has failed.</li>
+<li><strong>Losing words.</strong> A dropped recording, a failed tidy or a failed send must never lose what you said.</li>
+<li><strong>Tidying that invents.</strong> The organizer may arrange and shorten your words. It must not add features you didn't say.</li>
+</ul>
+
+<h2 id="constraints">Constraints</h2>
+<ul>
+<li><strong>Platform:</strong> installable web app on Android Chrome, deployed to GitHub Pages like Ear Candy and Eight Windows. Phone first: fits 360px in both orientations, with 44px touch targets.</li>
+<li><strong>Stack:</strong> the same as Eight Windows (React, TypeScript, Vite, Zustand, vite-plugin-pwa, Vitest, Playwright smoke test). Reuse its gadget parts (<code>src/hw</code>), photo markup (<code>Markup.tsx</code>), device storage (<code>idb.ts</code>) and the Dev tools panel (<code>devnotes</code>).</li>
+<li><strong>Look:</strong> tactile-gadget-ui. One light from the upper left, real bodies and shadows, light as feedback, about 0 to 3 words per control.</li>
+<li><strong>Keys stay on the phone:</strong> a GitHub token and a Claude API key, entered in Settings and stored only on the device.</li>
+<li><strong>Personal use:</strong> one person, one phone.</li>
+</ul>
+
+<h2 id="approaches">Approaches considered</h2>
+<div class="box pick"><strong>A. Phone does it all, one folder per idea</strong><span class="tag">picked</span><br>Chrome turns speech into words live. Claude tidies them into the summary, called directly from the phone. Send commits a folder to an <code>ideas</code> repo. Everything for an idea sits in one place, so Build in Claude loads it in one go, and there's no server to run. The cost is that the sidebar reads folders instead of a ready-made list.</div>
+<div class="box"><strong>B. One GitHub issue per idea</strong><br>Archiving and comments come free, but each idea is split between issue text and image files, and long write-ups are clumsy to edit inside an issue.</div>
+<div class="box"><strong>C. Record audio and send it off for transcription</strong><br>Copes better with pauses, but adds a second key and cost, and loses the live words. Kept in reserve in case Chrome's speech recognition disappoints.</div>
+<p><strong>Chosen: A</strong>, because one folder per idea is what makes Build clean.</p>
+
+<h2 id="screens">How it works</h2>
+<p><img src="screens.jpg" alt="Mockups: recorder idle, REC latched while recording, summary switch flipped, and the deck" style="width:100%;border-radius:14px;display:block"></p>
+<p class="note" style="text-align:left">Left to right: recorder idle, REC latched down while recording, summary switch flipped, the deck (an earlier card version, since replaced by the tapes above).</p>
+<h3>Two screens</h3>
+<p>The <strong>recorder</strong> and the <strong>deck</strong> are separate screens. The app opens on the recorder when there are no open ideas, otherwise on the deck. Tapping a tape opens the recorder with that idea loaded; "New idea" opens a fresh recorder at 000. On the recorder, a small stack button (top left, with a badge counting open ideas) goes back to the deck. Settings sits top right on both.</p>
+<h3>The recorder</h3>
+<p>One graphite device, scuffed and a little retro, inspired by an old journalist's tape recorder but not a copy of one. Top to bottom:</p>
+<table class="stack"><thead><tr><th>Part</th><th>What it does</th></tr></thead><tbody>
+<tr><td>Speaker</td><td>A perforated metal grille in a taupe metal frame across the top of the device.</td></tr>
+<tr><td>Panel</td><td>A taupe metal strip holding small vent slots, the level meter and the counter.</td></tr>
+<tr><td>Level meter</td><td>Two rows (L and R) of small rectangular lights: green, then yellow, orange, red. They light with your voice, so you can see it hearing you.</td></tr>
+<tr><td>Minute counter</td><td>Old-fashioned white-on-black roller digits, +1 per minute of talking. Continues from its last number when you pick an idea up again.</td></tr>
+<tr><td>REC key</td><td>A tall rectangular red key in a dark recess, ridged across its upper half with a white dot, like the keys in your reference photo. Press it and it <strong>latches down</strong> and stays sunk in the recess while recording (red tally light reads "REC"). Press again and it pops back up and recording stops.</td></tr>
+<tr><td>Summary switch</td><td>A small slide switch. Flipped, the speaker area becomes a lined sheet showing the itemized summary of this idea, with a pencil to edit (keyboard). The meter and counter stay visible below. Flip back for the speaker.</td></tr>
+<tr><td>Photo</td><td>Add a photo from the camera or gallery, then mark it up.</td></tr>
+<tr><td>Send</td><td>A round button you hold for about half a second (a ring fills) so it never fires by accident.</td></tr>
+</tbody></table>
+<p><strong>Wear:</strong> drawn in code, not an image. Fine scratches, scuffed corners, paint worn off the edges where a thumb lands, a little grime in the seams, all following the one light from the upper left. Each device and tape gets its own seeded pattern.</p>
+<h3>The deck of tapes</h3>
+<p>Each open idea is an old cassette: a black shell with screws, two reels in a window, and a coloured label (finishes vary from tape to tape). On the label, in legible marker: the <strong>title</strong> on the label strip, the <strong>one-line pitch</strong> below it in looser handwriting, and the <strong>date</strong> in a corner. The <strong>minute counter</strong> sits on the label as a small white-on-black roller counter. Tapes stack with only their title strips showing, each slightly crooked like a handled pile. The front tape shows in full, with its counts underneath (features, open questions, photos). Swiping tilts the tapes as you drag and settles them with a little bounce. With no open ideas, the deck shows one blank tape and the app opens on the recorder.</p>
+<h3>Recording and rambling</h3>
+<ul>
+<li>Chrome stops listening after a pause, so the app quietly restarts it until you press stop. Only time spent talking counts on the minute counter.</li>
+<li>The transcript is saved to the phone as it grows, so closing the app mid-sentence loses nothing.</li>
+<li>When you stop, the idea is tidied. A new idea gets a new tape; an idea you picked back up gets its new words added and is tidied again, keeping any edits you made.</li>
+<li><strong>Long rants are expected.</strong> The tidying drops repeats, follows you when you change your mind (your latest word wins), and puts real contradictions or loose ends under Open questions.</li>
+</ul>
+<h3>The summary (on the switch)</h3>
+<table class="stack"><thead><tr><th>Part</th><th>What it shows</th></tr></thead><tbody>
+<tr><td>Title + pitch</td><td>A short name and one line saying what it is.</td></tr>
+<tr><td>Summary</td><td>Two to four sentences on what you described. Shown first.</td></tr>
+<tr><td>What it is</td><td>The kind of app and the core thing it does.</td></tr>
+<tr><td>Who it's for</td><td>Who uses it and when.</td></tr>
+<tr><td>Key features</td><td>One line per feature you mentioned.</td></tr>
+<tr><td>Look &amp; feel</td><td>Any style, mood or references you mentioned.</td></tr>
+<tr><td>Open questions</td><td>Anything unsure, contradictory, or that the organizer couldn't place.</td></tr>
+<tr><td>Photos</td><td>A tray of thumbnails. Tap one to mark it up.</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Edit:</strong> tap any line to edit it with the keyboard, tap + to add a line, swipe a line away to remove it. Empty sections stay hidden.</li>
+<li><strong>Transcript:</strong> the original words, read-only, in a panel below the summary.</li>
+<li><strong>Photos:</strong> add from the camera or gallery, then draw with the Eight Windows markup tool. Both the marked-up and the original image are kept.</li>
+<li><strong>Delete:</strong> long-press a tape in the deck for its menu, with an undo.</li>
+</ul>
+<h3>Sending and the Archive</h3>
+<p>Hold Send and the tape is ejected from the deck with a green blink. If you're offline or GitHub refuses, the tape stays with a red light and a retry, and nothing is lost. Sent ideas are archived and hidden from the deck.</p>
+<p><strong>Settings → Archive</strong> lists every sent idea, newest first, read back from the <code>ideas</code> repo, so it survives a reinstall. Each idea is a <strong>collapsible row</strong>: collapsed, it shows only the title, the date sent and the minute count. Tap the row to expand it in place and see the summary, with the transcript in its own collapsible panel beneath. Tap again to collapse. Rows start collapsed, and only one is open at a time, so a long archive stays short to scroll. <strong>Re-hash</strong> brings it back into the deck: the minute counter continues, you can talk or edit more, and sending again updates the same folder (status back to <code>new</code>). GitHub keeps the earlier version as history.</p>
+<h3>Settings and Dev tools</h3>
+<p>Settings holds the GitHub token, the ideas repo name, the Claude key, the table finish (milky or charcoal) and the Archive. The Dev tools side tab works exactly as app-dev-harness describes, sending notes to the app's own repo, not to the ideas repo.</p>
+
+<h2 id="handoff">The handoff format</h2>
+<p>A repo named <code>AMXTH/ideas</code> (it can be private). Each send is <strong>one commit</strong> adding one folder:</p>
+<pre>ideas/2026-12-04-thirsty-plant/
+  idea.md            the tidy write-up (with your edits)
+  transcript.md      everything you said, raw
+  images/01.jpg      marked-up photo
+  images/01-orig.jpg the original</pre>
+<p><code>idea.md</code> starts with a small header that the sidebar mod reads and updates:</p>
+<pre>---
+title: Thirsty Plant
+pitch: Snap the soil, get told when to water.
+status: new          # new · discussing · building · archived
+created: 2026-12-04T18:22
+minutes: 12          # talking time so far
+images: [images/01.jpg]
+---
+## Summary
+…
+## What it is / Who it's for / Key features / Look &amp; feel / Open questions
+…</pre>
+<p>The sidebar (part 2) shows every idea that isn't archived, changes <code>status</code> as you discuss, build or archive it, and builds the Build prompt from this folder.</p>
+
+<h2 id="tidy">Tidying with Claude</h2>
+<ul>
+<li>A direct call from the phone to the Claude API using the small, fast model. It costs a fraction of a cent per idea.</li>
+<li>It returns the summary's sections as structured data. It only rearranges and shortens your words, and anything unclear goes under Open questions.</li>
+<li>When adding to an idea, it receives the current summary (with your edits) plus the new words, and must keep your edits.</li>
+<li>If tidying fails (no key, offline, an error), the tape is still made with the raw transcript in the summary and a "tidy" retry light.</li>
+</ul>
+
+<h2 id="builder">Left to the builder</h2>
+<ul>
+<li>The exact gadget shapes, the tape swipe animation, the wear pattern and any sounds, within tactile-gadget-ui.</li>
+<li>Photo compression: resize to about 1600px JPEG before committing.</li>
+<li>How the folder slug is made from the title, and how name clashes are handled.</li>
+<li>The wording of the tidy prompt and the response schema, plus tests that check it invents nothing on sample transcripts.</li>
+<li>The speech language: English (US), with a setting if it's needed later.</li>
+</ul>
+
+<h2 id="calls">Calls made for you (check these)</h2>
+<ul>
+<li>Working name "Idea Deck". Rename it any time.</li>
+<li>The summary sections: summary, what it is, who it's for, key features, look &amp; feel, open questions.</li>
+<li>Hold-to-send instead of a plain tap.</li>
+<li>Only time spent talking counts on the minute counter (pauses don't).</li>
+<li>Re-hash updates the same GitHub folder rather than making a new one.</li>
+<li>Archive rows start collapsed, and only one is open at a time.</li>
+<li>Wear and scratches drawn in code rather than a texture image.</li>
+<li>The app opens on the deck when ideas are open, otherwise on the recorder.</li>
+<li>Long-press a tape to delete it.</li>
+<li>The transcript is read-only; edits happen in the summary.</li>
+<li>Claude's small model for tidying, with the key stored on the device.</li>
+<li>App repo <code>AMXTH/idea-deck</code> (public, for Pages) and ideas repo <code>AMXTH/ideas</code> (private). One fine-grained token covers both: Contents read/write on <code>ideas</code>, and Issues read/write on <code>idea-deck</code> for Dev tools.</li>
+</ul>
+
+<h2 id="next">What comes next</h2>
+<ol>
+<li><strong>This app.</strong> After you approve this brief: rework tactile-gadget-ui so it's about style, not music, then an implementation plan and the first build.</li>
+<li><strong>Ideas sidebar mod in Claude:</strong> lists open ideas with Review, Discuss, Archive and Build. Build loads the prompt, images, app-dev-harness and tactile-gadget-ui.</li>
+<li><strong>Skill Scout mod</strong> and <strong>Session mod</strong>, rebuilt, with their source saved in a mods repo.</li>
+<li><strong>The "chop it up" skill:</strong> drafted from this conversation, then tightened on the next projects.</li>
+</ol>
+</div></div>
+</body></html>
