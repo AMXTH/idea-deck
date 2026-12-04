@@ -1,5 +1,5 @@
 /** Chrome's speech recognition, kept running until stop(): Chrome ends a session after a pause, so we restart it. */
-type Handlers = { onFinal(text: string): void; onInterim(text: string): void; onActivity(): void; onError(reason: string): void };
+type Handlers = { onFinal(text: string): void; onInterim(text: string): void; onActivity(): void; onError(reason: string, fatal: boolean): void };
 type RecCtor = new () => any;
 
 const FATAL = new Set(['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported']);
@@ -31,7 +31,10 @@ export function startRecognizer(h: Handlers, Impl: RecCtor | undefined = speechC
   };
   rec.onerror = (e: any) => {
     const reason = String(e?.error ?? 'error');
-    if (FATAL.has(reason)) { running = false; h.onError(reason); }
+    if (reason === 'no-speech' || reason === 'aborted') return; // silence or our own stop: just restart
+    const fatal = FATAL.has(reason);
+    if (fatal) running = false;
+    h.onError(reason, fatal);
   };
   rec.onend = () => {
     if (!running) return;

@@ -17,6 +17,14 @@ import { fitImage } from '../core/image';
 import { buzz } from '../core/haptics';
 import { hashOf } from './Tape';
 
+const SPEECH_ERR: Record<string, string> = {
+  'not-allowed': 'Microphone is blocked. In Chrome tap the lock icon → Permissions → Microphone → Allow.',
+  'service-not-allowed': 'Chrome’s speech service is turned off. Check Google voice typing is enabled on the phone.',
+  'audio-capture': 'Another app is using the microphone. Close it and press REC again.',
+  'network': 'Speech-to-text needs a connection. Still listening; it picks up when you’re back online.',
+  'language-not-supported': 'English (US) speech isn’t available on this phone.',
+};
+
 type Live = { stopRec(): void; stopLevel(): void; clock: ReturnType<typeof createTalkClock>; tick: ReturnType<typeof setInterval> };
 
 /** The recorder: speaker, meter, minute counter, and a red REC key that latches down while it listens. */
@@ -73,22 +81,33 @@ export function Recorder({ id }: { id?: string }) {
     let pulse = 0; // used when the mic can't be shared with speech recognition
     let meter: { stop(): void } | null = null;
     // Only voice counts: recognised words, or the voice detector. Room noise never wakes the recorder.
-    const voice = () => { clock.activity(); gate.wake(); setPaused(false); };
+    let voiceHeard = () => {};
+    const voice = () => { voiceHeard(); clock.activity(); gate.wake(); setPaused(false); };
     const rec = startRecognizer({
       onFinal: (t) => { if (t) voice(); store().appendTranscript(iid, t); },
       onInterim: (t) => { if (t) { voice(); pulse = 1; } setInterim(t); },
       onActivity: () => { pulse = Math.max(pulse, 0.4); },
-      onError: (r) => { stop(); toast({ msg: r === 'not-allowed' ? 'Microphone is blocked. Allow it in Chrome’s site settings.' : `Speech stopped (${r})`, tone: 'bad' }, 6000); },
+      onError: (r, fatal) => {
+        if (fatal) { stop(); toast({ msg: SPEECH_ERR[r] ?? `Speech stopped (${r})`, tone: 'bad' }, 8000); }
+        else toast({ msg: SPEECH_ERR[r] ?? `Speech hiccup (${r}), still listening`, tone: 'bad' }, 6000);
+      },
     });
     if (!rec.ok) { toast({ msg: 'Speech needs Chrome on Android. You can still type in the summary.', tone: 'bad' }, 6000); return; }
     setRecording(true); buzz(20);
+    let heard = false;
+    const hear = voice;
+    voiceHeard = () => { heard = true; };
+    const startedAt = Date.now();
     const tick = setInterval(() => {
+      if (!heard && Date.now() - startedAt > 8000) { heard = true; toast({ msg: 'Not hearing any words yet. Check that Chrome may use the microphone for this site (lock icon → Permissions), then try again.', tone: 'bad' }, 9000); }
       const ms = clock.tick(); if (ms) store().addTalk(iid, ms);
       if (gate.paused()) setPaused(true);
       if (!meter) { pulse *= 0.7; setLevel(pulse * (0.55 + Math.random() * 0.35)); }
     }, 120);
     live.current = { stopRec: rec.stop, stopLevel: () => meter?.stop(), clock, tick };
-    meter = await startLevel((v) => setLevel(v), (on) => { if (on) voice(); });
+    // Android Chrome can't share the mic between speech recognition and a second stream: recognition goes deaf.
+    // There the meter follows recognised speech instead, and only words count as voice.
+    if (!/Android/i.test(navigator.userAgent)) meter = await startLevel((v) => setLevel(v), (on) => { if (on) hear(); });
     if (!live.current) meter?.stop(); // stopped while the mic was opening
   };
 

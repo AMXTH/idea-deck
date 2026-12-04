@@ -51,7 +51,20 @@ describe('speech recognizer', () => {
     const rec = FakeRec.last;
     rec.onerror?.({ error: 'not-allowed' });
     rec.onend?.();
-    expect(err).toHaveBeenCalledWith('not-allowed');
+    expect(err).toHaveBeenCalledWith('not-allowed', true);
     expect(rec.starts).toBe(1);
+  });
+
+  it('reports a recoverable error without stopping, and keeps quiet about silence', () => {
+    const err = vi.fn();
+    startRecognizer({ onFinal() {}, onInterim() {}, onActivity() {}, onError: err }, FakeRec as any);
+    const rec = FakeRec.last;
+    rec.onerror?.({ error: 'no-speech' });
+    rec.onend?.();
+    expect(err).not.toHaveBeenCalled();
+    rec.onerror?.({ error: 'network' });
+    rec.onend?.();
+    expect(err).toHaveBeenCalledWith('network', false);
+    expect(rec.starts).toBe(3);
   });
 });
